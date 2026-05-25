@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roam + Home Magazine | Short Term Rentals</title>
+    <style>
+        /* CSS RESET & VARS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f172a;     /* Sophisticated Dark Slate */
+            --accent: #2563eb;      /* Vibrant Editorial Blue Logo Accent */
+            --bg-light: #fafafa;    /* Clean, Modern Gallery White */
+            --text-dark: #334155;   /* Slate Charcoal Body Text */
+            --muted: #64748b;
+            --serif: 'Georgia', Cambria, "Times New Roman", Times, serif;
+            --sans: system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            font-family: var(--sans);
+            line-height: 1.7;
+        }
+
+        /* HEADER & MAGAZINE MASTHEAD */
+        header {
+            border-bottom: 1px solid #e2e8f0;
+            background: #ffffff;
+        }
+
+        .issue-bar {
+            text-align: center;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            color: var(--muted);
+            background: #ffffff;
+        }
+
+        .masthead {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        /* HARDCODED ROAM + HOME LOGO  */
+        .logo {
+            font-family: "Didot", "Bodoni MT", "Cinzel", var(--serif);
+            font-size: 3.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            font-family: var(--sans);
+            color: var(--accent);
+            font-weight: 300;
+            padding: 0 0.2rem;
+            font-size: 3.2rem;
+            vertical-align: middle;
+        }
+
+        .tagline {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            margin-top: 0.75rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        /* NAVIGATION */
+        nav {
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            background: #ffffff;
+            z-index: 100;
+        }
+
+        .nav-links {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            list-style: none;
+            padding: 0.85rem 1rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* COVER STORY */
+        .cover-story {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
+            margin-bottom: 5rem;
+            align-items: center;
+        }
+
+        .cover-img-wrapper img {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+            display: block;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .meta {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .article-title {
+            font-family: var(--serif);
+            color: var(--primary);
+            font-size: 2.75rem;
+            line-height: 1.2;
+            margin-bottom: 1.25rem;
+            text-decoration: none;
+            display: block;
+            font-weight: 400;
+        }
+
+        .article-title:hover {
+            color: var(--accent);
+        }
+
+        .byline {
+            font-style: italic;
+            font-family: var(--serif);
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .excerpt {
+            font-size: 1.05rem;
+            color: #475569;
+            margin-bottom: 1.75rem;
+        }
+
+        .read-more {
+            font-family: var(--sans);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 4px;
+            transition: all 0.2s;
+        }
+
+        .read-more:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* MAGAZINE EDITORIAL GRID */
+        .section-header {
+            font-family: "Didot", "Bodoni MT", var(--serif);
+            font-size: 1.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2.5rem;
+            color: var(--primary);
+        }
+
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 4rem 2.5rem;
+        }
+
+        .grid-article img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            margin-bottom: 1.25rem;
+        }
+
+        .grid-article .article-title {
+            font-size: 1.6rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* NEWSLETTER BOX */
+        .newsletter-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 4rem 3rem;
+            text-align: center;
+            margin-top: 5rem;
+        }
+
+        .newsletter-box h3 {
+            font-family: var(--serif);
+            font-size: 2.25rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .newsletter-box p {
+            color: var(--muted);
+            margin-bottom: 2rem;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            gap: 0.5rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.85rem 1.25rem;
+            border: 1px solid #cbd5e1;
+            font-size: 1rem;
+            background: #ffffff;
+        }
+
+        .newsletter-form button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .newsletter-form button:hover {
+            background: var(--accent);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--primary);
+            color: #94a3b8;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-top: 6rem;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+
+        footer p:first-of-type {
+            color: #ffffff;
+            font-family: "Didot", var(--serif);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        /* RESPONSIVE TIMING */
+        @media (max-width: 900px) {
+            .cover-story {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .cover-img-wrapper img {
+                height: 350px;
+            }
+            .logo { font-size: 2.75rem; }
+            .logo span { font-size: 2.3rem; }
+        }
+
+        @media (max-width: 600px) {
+            .newsletter-form {
+                flex-direction: column;
+            }
+            .newsletter-form button {
+                padding: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="issue-bar">
+        Roam + Home Publishing
+    </div>
+
+    <header>
+        <div class="masthead">
+            <a href="#" class="logo">Roam<span>+</span>Home</a>
+            <div class="tagline">Short Term Rentals </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#">Featured Homes</a> </li>
+            <li><a href="#">Revenue Calculator</a></li>
+            <li><a href="#">How to Get Started in Short Term Rentals</a></li>
+            <li><a href="#">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+
+        <article class="cover-story">
+            <div class="cover-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1200&q=80" alt="A-Frame Cabin in Woods">
+            </div>
+            <div class="cover-content">
+                <span class="meta">Featured Essay // Cabins</span>
+                <a href="#" class="article-title">The Geometry of Solitude: Inside a Modern Nordic A-Frame</a>
+                <div class="byline">Words by Elena Rostova &bull; 6 min read</div>
+                <p class="excerpt">
+                    Tucked deep inside the old-growth pine forests of the Pacific Northwest, this geometric architectural marvel challenges what it means to escape. We spent a weekend exploring how its sharp angles frame the natural world.
+                </p>
+                <a href="#" class="read-more">Read the Essay</a>
+            </div>
+        </article>
+
+        <h2 class="section-header">Latest Curated Dispatches</h2>
+        
+        <div class="editorial-grid">
+            
+            <article class="grid-article">
+                <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=600&q=80" alt="Industrial Loft">
+                <span class="meta">Urban Design</span>
+                <a href="#" class="article-title">Raw Textures and Refined Light in a Restored Glass Foundry</a>
+                <div class="byline">By Marcus Vance &bull; 4 min read</div>
+                <p class="excerpt">How a historic industrial footprint in the heart of downtown was salvaged into a bright, plant-filled live-work sanctuary for modern nomads.</p>
+                <a href="#" class="read-more">View Gallery</a>
+            </article>
+
+            <article class="grid-article">
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80" alt="Coastal Bungalow">
+                <span class="meta">Coastal Living</span>
+                <a href="#" class="article-title">The Driftwood Bungalow: Barefoot Luxury on the Edge of the Atlantic</a>
+                <div class="byline">By Sarah Jenkins &bull; 5 min read</div>
+                <p class="excerpt">Perched inches above high-tide, this ocean-side retreat trades massive square footage for perfectly framed horizon views and saltwater breezes.</p>
+                <a href="#" class="read-more">Read Feature</a>
+            </article>
+
+            <article class="grid-article">
+                <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80" alt="Minimalist Bedroom">
+                <span class="meta">Interior Theory</span>
+                <a href="#" class="article-title">Less is More: The Psychology of the Minimalist Airbnb Bedroom</a>
+                <div class="byline">By The Editors &bull; 3 min read</div>
+                <p class="excerpt">We speak with three short-term rental designers about why clutter-free visual environments result in deeper sleep and better vacations.</p>
+                <a href="#" class="read-more">Read Article</a>
+            </article>
+
+        </div>
+
+        <section class="newsletter-box">
+            <h3>Get the Dispatch in Your Inbox</h3>
+            <p>Every Thursday, we send a single, beautifully photographed breakdown of one architectural masterpiece you can actually stay in.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Welcome to the Roam + Home Dispatch list!');">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Roam + Home Magazine</p>
+        <p>&copy; 2026 Roam + Home Media Group. All rights reserved.</p>
+        <p style="font-size: 0.75rem; margin-top: 0.75rem; color: #64748b;">Curating the world's most deliberate short-term spaces.</p>
+    </footer>
+
+</body>
+</html>
